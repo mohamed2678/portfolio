@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'icomoon';
-  src:  url('fonts/icomoon.eot?ibxk5n');
-  src:  url('fonts/icomoon.eot?ibxk5n#iefix') format('embedded-opentype'),
-    url('fonts/icomoon.ttf?ibxk5n') format('truetype'),
-    url('fonts/icomoon.woff?ibxk5n') format('woff'),
-    url('fonts/icomoon.svg?ibxk5n#icomoon') format('svg');
+  src:  url('fonts/icomoon.eot?d3ucbd');
+  src:  url('fonts/icomoon.eot?d3ucbd#iefix') format('embedded-opentype'),
+    url('fonts/icomoon.ttf?d3ucbd') format('truetype'),
+    url('fonts/icomoon.woff?d3ucbd') format('woff'),
+    url('fonts/icomoon.svg?d3ucbd#icomoon') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -55,6 +55,9 @@
 }
 .icon-social-linkedin:before {
   content: "\e906";
+}
+.icon-arrow-up:before {
+  content: "\e907";
 }
 .icon-facebook:before {
   content: "\f09a";

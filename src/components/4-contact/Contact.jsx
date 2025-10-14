@@ -5,7 +5,7 @@ function Contact() {
   return (
     <section className="contact-us">
       <h1 className="title">
-        <span className="icon-verified"></span>
+        <span className="icon-email"></span>
       contact us
       </h1>
       <p className="sub-title">
