@@ -1,9 +1,11 @@
-import React from "react";
+import React, { useContext } from "react";
 import "./header.css";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { ThemeContext } from "../../ThemeContext";
 
 function Header() {
   const [shoMoadl, setShowModal] = React.useState(false);
+  const { isDark, toggleTheme } = useContext(ThemeContext);
   // route 
   const location = useLocation();
   return (
@@ -22,22 +24,19 @@ function Header() {
             <Link to="/about">About</Link>
           </li>
           <li>
-            <a href="">Articles</a>
+            <a href="#projects">Projects</a>
           </li>
           <li>
-            <a href="">Projects</a>
+            <a href="#contact">Contact</a>
           </li>
           <li>
-            <a href="">Speaking</a>
-          </li>
-          <li>
-            <a href="">Contact</a>
+            <a href="https://github.com/mohamed2678" target="_blank" rel="noreferrer">GitHub</a>
           </li>
         </ul>
       </nav>
 
-      <button className="mode flex">
-        <span className="icon-moon-o" />
+      <button className="mode flex" onClick={toggleTheme} title="Toggle Theme">
+        <span className={isDark ? "icon-moon-o" : "icon-sun"} />
       </button>
 
       {shoMoadl && (
@@ -50,19 +49,16 @@ function Header() {
               />
             </li>
             <li>
-              <Link to="/about">About</Link>
+              <Link to="/about" onClick={() => setShowModal(false)}>About</Link>
             </li>
             <li>
-              <a href="">Articles</a>
+              <a href="#projects" onClick={() => setShowModal(false)}>Projects</a>
             </li>
             <li>
-              <a href="">Projects</a>
+              <a href="#contact" onClick={() => setShowModal(false)}>Contact</a>
             </li>
             <li>
-              <a href="">Speaking</a>
-            </li>
-            <li>
-              <a href="">Contact</a>
+              <a href="https://github.com/mohamed2678" target="_blank" rel="noreferrer">GitHub</a>
             </li>
           </ul>
         </div>
