@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
-import { ThemeContext } from "../../ThemeContext";
+import { ThemeContext } from "../../theme-context.js";
 import "./header.css";
 
 function Header() {
