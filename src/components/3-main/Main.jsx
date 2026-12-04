@@ -51,12 +51,11 @@ const projects = [
     type: "Web App"
   },
   {
-    id: 7, number: "07", title: "Kanban & Task UI",
-    description: "A focused project exploring task organization, component structure, and interactive user interfaces.",
-    tags: ["React", "TypeScript"], category: "React",
-    github: "https://github.com/mohamed2678/kanban-board",
-    demo: "https://kanban-board-zeta-pink.vercel.app",
-    type: "Productivity"
+    id: 7, number: "07", title: "Graduation Platform",
+    description: "A student-focused platform concept for discovering apartments and job opportunities around Cairo and Giza.",
+    tags: ["PHP", "JavaScript", "MySQL"], category: "JavaScript",
+    github: "https://github.com/mohamed2678/graduation-project",
+    type: "Academic Project"
   },
   {
     id: 8, number: "08", title: "OneOrder",
