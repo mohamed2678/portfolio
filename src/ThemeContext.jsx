@@ -1,29 +1,27 @@
-import React, { createContext, useState, useEffect } from 'react';
+import { useEffect, useState } from "react";
+import { ThemeContext } from "./theme-context.js";
 
-export const ThemeContext = createContext();
+function getInitialIsDark() {
+  try {
+    return localStorage.getItem("theme") !== "light";
+  } catch {
+    return true;
+  }
+}
 
 export function ThemeProvider({ children }) {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(getInitialIsDark);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-      setIsDark(false);
-      document.documentElement.classList.add('light');
+    document.documentElement.classList.toggle("light", !isDark);
+    try {
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    } catch {
+      // Storage can be unavailable (e.g. private mode); the theme still works for this visit.
     }
-  }, []);
+  }, [isDark]);
 
-  const toggleTheme = () => {
-    setIsDark(!isDark);
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('light');
-      localStorage.setItem('theme', 'light');
-    } else {
-      root.classList.remove('light');
-      localStorage.setItem('theme', 'dark');
-    }
-  };
+  const toggleTheme = () => setIsDark((current) => !current);
 
   return (
     <ThemeContext.Provider value={{ isDark, toggleTheme }}>
