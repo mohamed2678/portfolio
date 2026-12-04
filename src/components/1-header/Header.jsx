@@ -1,68 +1,36 @@
-import React, { useContext } from "react";
-import "./header.css";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { useContext, useState } from "react";
+import { Link } from "react-router-dom";
 import { ThemeContext } from "../../ThemeContext";
+import "./header.css";
 
 function Header() {
-  const [shoMoadl, setShowModal] = React.useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const { isDark, toggleTheme } = useContext(ThemeContext);
-  // route 
-  const location = useLocation();
-  return (
-    <header className="flex">
-      <button
-        onClick={() => {
-          setShowModal(!shoMoadl);
-        }}
-        className="menu flex icon-menu"
-      />
-      <div />
 
-      <nav>
-        <ul className="flex">
-          <li>
-            <Link to="/about">About</Link>
-          </li>
-          <li>
-            <a href="#projects">Projects</a>
-          </li>
-          <li>
-            <a href="#contact">Contact</a>
-          </li>
-          <li>
-            <a href="https://github.com/mohamed2678" target="_blank" rel="noreferrer">GitHub</a>
-          </li>
-        </ul>
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <header className="site-header">
+      <Link to="/" className="brand" aria-label="Mohamed Mostafa home">
+        <span className="brand-mark">M<span>.</span></span>
+        <span className="brand-name">Mohamed Mostafa<small>Developer Portfolio</small></span>
+      </Link>
+
+      <nav className={menuOpen ? "site-nav open" : "site-nav"} aria-label="Main navigation">
+        <a href="#projects" onClick={closeMenu}>Projects</a>
+        <Link to="/about" onClick={closeMenu}>About</Link>
+        <a href="#contact" onClick={closeMenu}>Contact</a>
+        <a href="https://github.com/mohamed2678" target="_blank" rel="noreferrer" onClick={closeMenu}>GitHub ↗</a>
       </nav>
 
-      <button className="mode flex" onClick={toggleTheme} title="Toggle Theme">
-        <span className={isDark ? "icon-moon-o" : "icon-sun"} />
-      </button>
-
-      {shoMoadl && (
-        <div className="fixed">
-          <ul className="model">
-            <li>
-              <button
-                className="icon-clear"
-                onClick={() => setShowModal(false)}
-              />
-            </li>
-            <li>
-              <Link to="/about" onClick={() => setShowModal(false)}>About</Link>
-            </li>
-            <li>
-              <a href="#projects" onClick={() => setShowModal(false)}>Projects</a>
-            </li>
-            <li>
-              <a href="#contact" onClick={() => setShowModal(false)}>Contact</a>
-            </li>
-            <li>
-              <a href="https://github.com/mohamed2678" target="_blank" rel="noreferrer">GitHub</a>
-            </li>
-          </ul>
-        </div>
-      )}
+      <div className="header-actions">
+        <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"} title="Toggle theme">
+          {isDark ? "☼" : "☾"}
+        </button>
+        <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? "✕" : "☰"}
+        </button>
+      </div>
     </header>
   );
 }

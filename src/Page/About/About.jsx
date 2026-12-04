@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import "./About.css";
 
@@ -7,105 +6,97 @@ function About() {
     <main className="about-page">
       <div className="container">
         <header className="about-header">
-          <Link to="/" className="back-link">← Back to Home</Link>
-          <h1>About Me</h1>
-          <p className="lead">Frontend Developer | Full Stack Developer | Problem Solver</p>
-          <nav className="toc">
-            <a href="#journey">My Journey</a>
-            <a href="#skills">Skills</a>
-            <a href="#experience">Experience</a>
-            <a href="#contact">Get in Touch</a>
+          <Link to="/" className="back-link">← Back to portfolio</Link>
+          <p className="section-kicker">A LITTLE ABOUT ME</p>
+          <h1>Building with curiosity.<br /><span>Solving with purpose.</span></h1>
+          <p className="lead">Mohamed Mostafa · MIS Graduate · Full-Stack Developer</p>
+          <nav className="toc" aria-label="About page sections">
+            <a href="#journey">My approach</a>
+            <a href="#skills">Technical skills</a>
+            <a href="#education">Education</a>
+            <a href="#connect">Connect</a>
           </nav>
         </header>
 
         <section className="content" id="journey">
           <div className="content-wrapper">
-            <h2>My Journey</h2>
+            <h2>My approach</h2>
             <p>
-              I'm Mohamed Mostafa, a passionate web developer with expertise in creating beautiful, 
-              functional, and user-friendly web applications. With a strong background in JavaScript, 
-              React, Vue.js, and TypeScript, I've built diverse projects ranging from e-commerce platforms 
-              to real-time applications.
+              I'm Mohamed Mostafa, a Management Information Systems graduate and
+              developer interested in building practical, reliable web applications.
+              I enjoy turning requirements into clear interfaces and maintainable
+              solutions, from the first component to the data behind it.
             </p>
             <p>
-              My journey in web development has equipped me with the skills to translate complex requirements 
-              into elegant solutions. I'm committed to writing clean, maintainable code and staying current with 
-              the latest web technologies.
+              My experience spans front-end development with React and Vue, working
+              with APIs and databases, and learning the operational side of technology.
+              I value clear communication, continuous learning, and solving the
+              problem behind the request—not just writing code.
             </p>
           </div>
         </section>
 
         <section className="content" id="skills">
           <div className="content-wrapper">
-            <h2>Technical Skills</h2>
+            <h2>Technical toolkit</h2>
             <div className="skills-grid">
               <div className="skill-category">
                 <h3>Frontend</h3>
                 <ul>
-                  <li>React.js & React Hooks</li>
-                  <li>Vue.js & Nuxt</li>
+                  <li>JavaScript (ES6+), HTML5, CSS3</li>
+                  <li>React, Vue.js, Nuxt</li>
                   <li>TypeScript</li>
-                  <li>Tailwind CSS</li>
-                  <li>HTML5 & CSS3</li>
+                  <li>Tailwind CSS, Bootstrap, Vuetify</li>
+                  <li>Pinia, Vuex</li>
                 </ul>
               </div>
               <div className="skill-category">
-                <h3>Backend & Tools</h3>
+                <h3>Backend & Data</h3>
                 <ul>
-                  <li>Node.js</li>
-                  <li>JavaScript ES6+</li>
-                  <li>Git & GitHub</li>
-                  <li>RESTful APIs</li>
+                  <li>Node.js, Express</li>
+                  <li>PHP, Python, Flask</li>
+                  <li>MySQL, SQL Server, MongoDB</li>
+                  <li>REST APIs and integrations</li>
                   <li>Firebase</li>
                 </ul>
               </div>
               <div className="skill-category">
-                <h3>Specializations</h3>
+                <h3>Tools & Practices</h3>
                 <ul>
-                  <li>Responsive Design</li>
-                  <li>State Management</li>
-                  <li>Component Architecture</li>
-                  <li>Performance Optimization</li>
-                  <li>UI/UX Implementation</li>
+                  <li>Git & GitHub</li>
+                  <li>Linux command line and Bash fundamentals</li>
+                  <li>Responsive UI development</li>
+                  <li>Debugging and troubleshooting</li>
+                  <li>Component-based architecture</li>
                 </ul>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="content" id="experience">
+        <section className="content" id="education">
           <div className="content-wrapper">
-            <h2>Featured Projects</h2>
-            <p>
-              I've built 20+ projects showcasing various technologies and concepts:
-            </p>
-            <ul className="projects-list">
-              <li><strong>Kanban Board</strong> - Task management with drag & drop (React, TypeScript)</li>
-              <li><strong>Weather App</strong> - Real-time weather tracking (Vue, Tailwind CSS)</li>
-              <li><strong>Admin Dashboard</strong> - Comprehensive analytics platform (JavaScript)</li>
-              <li><strong>E-Commerce Platforms</strong> - Complete shopping solutions (JavaScript, Vue)</li>
-              <li><strong>Prayer Times App</strong> - Islamic prayer tracker for any location</li>
-            </ul>
-            <p>
-              Check out my <a href="https://github.com/mohamed2678" target="_blank" rel="noreferrer" className="link">GitHub profile</a> 
-              to see all my projects and contributions.
-            </p>
+            <h2>Education</h2>
+            <h3>Bachelor's Degree in Management Information Systems (MIS)</h3>
+            <p>Modern Academy for Engineering and Technology · Graduated 2024</p>
+            <p>Graduation project: a web platform concept connecting students in Cairo and Giza with apartment and job opportunities. Project grade: Excellent.</p>
           </div>
         </section>
 
-        <section className="content" id="contact">
+        <section className="content" id="connect">
           <div className="content-wrapper">
-            <h2>Let's Connect</h2>
+            <h2>Let's connect</h2>
             <p>
-              I'm always interested in hearing about new projects and opportunities. Feel free to reach out!
+              Interested in working together, discussing a project, or sharing an
+              opportunity? I'd be glad to hear from you.
             </p>
             <div className="contact-links">
-              <a href="mailto:mohamed.galal2729@gmail.com" className="btn-link">📧 Email</a>
-              <a href="https://linkedin.com/in/mohamed-mostafa-541b56247/" target="_blank" rel="noreferrer" className="btn-link">💼 LinkedIn</a>
-              <a href="https://github.com/mohamed2678" target="_blank" rel="noreferrer" className="btn-link">🐙 GitHub</a>
+              <a href="mailto:mohamed.galal2729@gmail.com" className="btn-link">Email ↗</a>
+              <a href="https://linkedin.com/in/mohamed-mostafa-541b56247/" target="_blank" rel="noreferrer" className="btn-link">LinkedIn ↗</a>
+              <a href="https://github.com/mohamed2678" target="_blank" rel="noreferrer" className="btn-link">GitHub ↗</a>
             </div>
             <div className="footer-cta">
-              <Link to="/" className="cta-button">Back to Portfolio Home</Link>
+              <Link to="/" className="cta-button">Back to portfolio home</Link>
             </div>
           </div>
         </section>

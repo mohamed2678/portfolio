@@ -1,145 +1,129 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import "./main.css";
 
+const projects = [
+  {
+    id: 1, number: "01", title: "Kanban Board",
+    description: "A task management experience with drag-and-drop interactions and a clear workflow for organizing work.",
+    tags: ["React", "TypeScript"], category: "React",
+    github: "https://github.com/mohamed2678/kanban-board",
+    demo: "https://kanban-board-zeta-pink.vercel.app",
+    type: "Productivity"
+  },
+  {
+    id: 2, number: "02", title: "Ella E-Commerce",
+    description: "An e-commerce storefront built around reusable UI, product browsing, and a smooth shopping experience.",
+    tags: ["Vue.js", "Vuetify", "Pinia"], category: "Vue",
+    github: "https://github.com/mohamed2678/ella-project",
+    demo: "https://galal-ecommarce.web.app",
+    type: "E-Commerce"
+  },
+  {
+    id: 3, number: "03", title: "Admin Dashboard",
+    description: "A dashboard interface for presenting operational information and managing data through a focused layout.",
+    tags: ["JavaScript", "Dashboard"], category: "JavaScript",
+    github: "https://github.com/mohamed2678/Admin-Dashboard",
+    demo: "https://admin-dashboarrd.firebaseapp.com/",
+    type: "Dashboard"
+  },
+  {
+    id: 4, number: "04", title: "Weather App",
+    description: "A weather application with city search and a simple interface for checking current conditions.",
+    tags: ["Vue", "Vite", "Tailwind CSS"], category: "Vue",
+    github: "https://github.com/mohamed2678/weather-app",
+    demo: "https://weatherlygalal.netlify.app/",
+    type: "Web App"
+  },
+  {
+    id: 5, number: "05", title: "E-Commerce Platform",
+    description: "A shopping application demonstrating product presentation, cart interactions, and front-end application structure.",
+    tags: ["JavaScript", "E-Commerce"], category: "JavaScript",
+    github: "https://github.com/mohamed2678/R-commarce",
+    demo: "https://g-commarce.netlify.app/",
+    type: "E-Commerce"
+  },
+  {
+    id: 6, number: "06", title: "Prayer Times",
+    description: "A location-aware prayer times interface designed to make daily information easy to find.",
+    tags: ["JavaScript", "API"], category: "JavaScript",
+    github: "https://github.com/mohamed2678/Prayer-times",
+    demo: "https://prayertimees.netlify.app/",
+    type: "Web App"
+  },
+  {
+    id: 7, number: "07", title: "Graduation Platform",
+    description: "A student-focused platform concept for discovering apartments and job opportunities around Cairo and Giza.",
+    tags: ["PHP", "JavaScript", "MySQL"], category: "JavaScript",
+    github: "https://github.com/mohamed2678/graduation-project",
+    type: "Academic Project"
+  },
+  {
+    id: 8, number: "08", title: "OneOrder",
+    description: "A Vue-based ordering interface with a product-focused shopping flow.",
+    tags: ["Vue.js"], category: "Vue",
+    github: "https://github.com/mohamed2678/oneOrder-projuct",
+    type: "E-Commerce"
+  }
+];
+
+const filters = ["All", "React", "Vue", "JavaScript"];
+
 function Main() {
-  const [activeFilter, setActiveFilter] = useState("all");
-
-  const projects = [
-    {
-      id: 1,
-      title: "Kanban Board",
-      description: "Task management app with drag & drop functionality",
-      tags: ["React", "TypeScript"],
-      github: "https://github.com/mohamed2678/kanban-board",
-      demo: "https://kanban-board-zeta-pink.vercel.app",
-      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3"
-    },
-    {
-      id: 2,
-      title: "Weather App",
-      description: "Real-time weather data with city search and local tracking",
-      tags: ["Vue", "Vite", "Tailwind CSS"],
-      github: "https://github.com/mohamed2678/weather-app",
-      demo: "https://weatherlygalal.netlify.app/",
-      image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3"
-    },
-    {
-      id: 3,
-      title: "Todo List",
-      description: "Feature-rich task management application",
-      tags: ["JavaScript"],
-      github: "https://github.com/mohamed2678/todo-list",
-      demo: "https://todo-list128.netlify.app/",
-      image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixlib=rb-4.0.3"
-    },
-    {
-      id: 4,
-      title: "Tic Tac Toe",
-      description: "Classic game with AI opponent",
-      tags: ["React", "TypeScript"],
-      github: "https://github.com/mohamed2678/tic-tac-toe",
-      demo: "https://tic2-tac-toe.netlify.app/",
-      image: "https://images.unsplash.com/photo-1535655519581-aa971a5c9bb0?ixlib=rb-4.0.3"
-    },
-    {
-      id: 5,
-      title: "Admin Dashboard",
-      description: "Comprehensive admin panel with analytics",
-      tags: ["JavaScript"],
-      github: "https://github.com/mohamed2678/Admin-Dashboard",
-      demo: "https://admin-dashboarrd.firebaseapp.com/",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3"
-    },
-    {
-      id: 6,
-      title: "Prayer Times",
-      description: "Islamic prayer times tracker for any location",
-      tags: ["JavaScript"],
-      github: "https://github.com/mohamed2678/Prayer-times",
-      demo: "https://prayertimees.netlify.app/",
-      image: "https://images.unsplash.com/photo-1551632440-48eaeb3ccbf3?ixlib=rb-4.0.3"
-    },
-    {
-      id: 7,
-      title: "E-Commerce Store",
-      description: "Full-featured e-commerce platform",
-      tags: ["JavaScript"],
-      github: "https://github.com/mohamed2678/R-commarce",
-      demo: "https://g-commarce.netlify.app/",
-      image: "https://images.unsplash.com/photo-1563013544-824cb338d4bb?ixlib=rb-4.0.3"
-    },
-    {
-      id: 8,
-      title: "OneOrder App",
-      description: "Vue.js e-commerce with shopping cart",
-      tags: ["Vue.js"],
-      github: "https://github.com/mohamed2678/oneOrder-projuct",
-      image: "https://images.unsplash.com/photo-1523664537313-3e7f7c0bbdc0?ixlib=rb-4.0.3"
-    }
-  ];
-
-  const filterCategories = [
-    { label: "All Projects", value: "all" },
-    { label: "React", value: "React" },
-    { label: "Vue.js", value: "Vue" },
-    { label: "TypeScript", value: "TypeScript" },
-    { label: "JavaScript", value: "JavaScript" }
-  ];
-
-  const filteredProjects = activeFilter === "all" 
-    ? projects 
-    : projects.filter(p => p.tags.some(tag => tag.includes(activeFilter)));
+  const [activeFilter, setActiveFilter] = useState("All");
+  const filteredProjects = useMemo(
+    () => activeFilter === "All" ? projects : projects.filter((project) => project.category === activeFilter),
+    [activeFilter]
+  );
 
   return (
-    <main id="projects" className="flex">
-      <section className="left-section flex">
-        {filterCategories.map((category) => (
+    <section id="projects" className="projects-section" aria-labelledby="projects-title">
+      <div className="section-heading">
+        <div>
+          <p className="section-kicker">SELECTED WORK</p>
+          <h2 id="projects-title">Projects I've <span>worked on.</span></h2>
+          <p className="section-description">A selection of applications and experiments that reflect how I approach building for the web.</p>
+        </div>
+        <a className="all-projects-link" href="https://github.com/mohamed2678?tab=repositories" target="_blank" rel="noreferrer">All repositories <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div className="project-filters" role="group" aria-label="Filter projects">
+        {filters.map((filter) => (
           <button
-            key={category.value}
-            className={activeFilter === category.value ? "active" : ""}
-            onClick={() => setActiveFilter(category.value)}
+            key={filter}
+            type="button"
+            className={activeFilter === filter ? "project-filter active" : "project-filter"}
+            aria-pressed={activeFilter === filter}
+            onClick={() => setActiveFilter(filter)}
           >
-            {category.label}
+            {filter}
           </button>
         ))}
-      </section>
+      </div>
 
-      <section className="right-section flex">
+      <div className="project-grid">
         {filteredProjects.map((project) => (
-          <article key={project.id} className="card">
-            <img width={255} src={project.image} alt={project.title} />
-            <div style={{ width: 255 }} className="box">
-              <h1 className="title">{project.title}</h1>
-              <p className="subTitle">{project.description}</p>
-              <div className="tags">
-                {project.tags.map((tag, idx) => (
-                  <span key={idx} className="tag">{tag}</span>
-                ))}
+          <article className="project-card" key={project.id}>
+            <div className="project-visual">
+              <span className="project-number">{project.number}</span>
+              <span className="project-type">{project.type}</span>
+              <div className="project-monogram" aria-hidden="true">{project.title.slice(0, 2).toUpperCase()}</div>
+              <span className="project-visual-caption">MOHAMED MOSTAFA / PROJECT</span>
+            </div>
+            <div className="project-content">
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <div className="project-tags">
+                {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
               </div>
-              <div className="flex icons">
-                <div style={{ gap: "11px" }} className="flex">
-                  {project.demo && (
-                    <a href={project.demo} target="_blank" rel="noreferrer" title="View Demo">
-                      <div className="icon-link"></div>
-                    </a>
-                  )}
-                  <a href={project.github} target="_blank" rel="noreferrer" title="View Code">
-                    <div className="icon-github"></div>
-                  </a>
-                </div>
-                <a href={project.github} target="_blank" rel="noreferrer" className="link flex">
-                  View{" "}
-                  <span
-                    style={{ alignSelf: "end" }}
-                    className="icon-long-arrow-right"
-                  ></span>
-                </a>
+              <div className="project-links">
+                <a href={project.github} target="_blank" rel="noreferrer">Source code <span aria-hidden="true">↗</span></a>
+                {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a>}
               </div>
             </div>
           </article>
         ))}
-      </section>
-    </main>
+      </div>
+    </section>
   );
 }
 
